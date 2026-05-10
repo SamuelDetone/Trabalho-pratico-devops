@@ -1,0 +1,21 @@
+name: CI/CD Pipeline Segura
+
+on: [push] # Dispara a cada alteração no código
+
+jobs:
+  validacao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Rodar Testes de Segurança
+        run: python -m unittest discover tests
+
+      - name: Build do Container (Docker)
+        run: docker build -t app-financeira:latest .
